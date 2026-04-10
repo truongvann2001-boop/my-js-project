@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard WS</title>
+</head>
+<body>
+
+<h2>WebSocket Dashboard</h2>
+<button onclick="connect()">Connect</button>
+<button onclick="send()">Send Test</button>
+
+<ul id="log"></ul>
+
+<script>
+let ws;
+
+function log(msg) {
+    const li = document.createElement("li");
+    li.innerText = msg;
+    document.getElementById("log").appendChild(li);
+}
+
+function connect() {
+    ws://160.30.159.56:8080
+    ws.onopen = () => log("? Connected");
+
+    ws.onmessage = (e) => log("?? " + e.data);
+
+    ws.onclose = () => log("? Disconnected");
+}
+
+function send() {
+    if (ws && ws.readyState === 1) {
+        ws.send("Hello t? dashboard");
+    }
+}
+</script>
+
+</body>
+</html>
